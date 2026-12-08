@@ -5,6 +5,7 @@ import {
   getTimeZone,
   getLocale,
   isLightColor,
+  setupSentry,
   setupTheme,
   signalReady,
   getCityInfo,
@@ -54,6 +55,7 @@ function updateTime() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  setupSentry('clock-app')
   try {
     locationEl = document.querySelector('[data-location]')!
     timeEl = document.querySelector('[data-time]')!
