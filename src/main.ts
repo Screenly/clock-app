@@ -2,6 +2,7 @@ import './css/style.css'
 
 import {
   getMetadata,
+  getSetting,
   getTimeZone,
   getLocale,
   isLightColor,
@@ -55,7 +56,11 @@ function updateTime() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  setupSentry('clock-app')
+  // The manifest documents enable_analytics as the switch for Sentry, and
+  // setupSentry() in @screenly/edge-apps doesn't read it yet.
+  if (getSetting<string>('enable_analytics') !== 'false') {
+    setupSentry('clock-app')
+  }
   try {
     locationEl = document.querySelector('[data-location]')!
     timeEl = document.querySelector('[data-time]')!
