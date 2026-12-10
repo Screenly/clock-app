@@ -64,10 +64,17 @@ settings:
       schema_version: 1
   sentry_dsn:
     type: secret
-    title: Sentry Client Key
+    title: Sentry DSN
     optional: true
+    help_text:
+      properties:
+        advanced: true
+        display_order: 8
+        help_text: |
+          Enter your Sentry DSN to enable error tracking and monitoring.
+        type: string
+      schema_version: 1
     is_global: true
-    help_text: Sentry Client Key from Sentry SDK for error capturing.
   style:
     type: string
     default_value: traditional
